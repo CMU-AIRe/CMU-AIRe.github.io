@@ -24,6 +24,13 @@
     <description>Qixin Xu, Yuxiao Qu, Ian Wu, Aviral Kumar — What should an agent remember after finishing a task? RIME trains agents to write notes by rewarding them for how well those notes help with later tasks.</description>
   </item>
   <item>
+    <title>QED-Nano: Teaching a Tiny Model to Prove Hard Theorems</title>
+    <link>https://huggingface.co/spaces/lm-provers/qed-nano-blogpost#introducing-qed-nano-a-4b-model-for-olympiad-level-proofs</link>
+    <guid>https://huggingface.co/spaces/lm-provers/qed-nano-blogpost#introducing-qed-nano-a-4b-model-for-olympiad-level-proofs</guid>
+    <pubDate>Sun, 15 Feb 2026 00:00:00 GMT</pubDate>
+    <description>LM Provers Team — How can a model with four billion parameters write proofs for math olympiads? The team explains how it trained QED-Nano with grading rubrics and taught it to summarize and revise long proofs.</description>
+  </item>
+  <item>
     <title>IsoCompute Playbook: Optimally Scaling Sampling Compute for RL Training of LLMs</title>
     <link>https://compute-optimal-rl-llm-scaling.github.io/</link>
     <guid>https://compute-optimal-rl-llm-scaling.github.io/</guid>

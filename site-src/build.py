@@ -200,6 +200,12 @@ NEW_POSTS = [
 ]
 
 POSTS = NEW_POSTS + [
+    ("https://huggingface.co/spaces/lm-provers/qed-nano-blogpost#introducing-qed-nano-a-4b-model-for-olympiad-level-proofs",
+     "QED-Nano: Teaching a Tiny Model to Prove Hard Theorems",
+     "LM Provers Team",
+     "2026-02-15", "February 2026",
+     "How can a model with four billion parameters write proofs for math olympiads? "
+     "The team explains how it trained QED-Nano with grading rubrics and taught it to summarize and revise long proofs.", None),
     ("https://compute-optimal-rl-llm-scaling.github.io/",
      "IsoCompute Playbook: Optimally Scaling Sampling Compute for RL Training of LLMs",
      "Zhoujun Cheng, Yutao Xie, Yuxiao Qu, Amrith Setlur, Shibo Hao, Varad Pimpalkhute, Tongtong Liang, "
@@ -232,6 +238,11 @@ POSTS = NEW_POSTS + [
      "How should a model spend extra time on a difficult question? Meta-reinforcement learning "
      "gives it a way to learn from earlier attempts and decide what to try next.", None),
 ]
+# Keep team bylines intact while linking posts to the credited lab members.
+BLOG_TEAMS = {
+    "LM Provers Team": ("Aviral Kumar", "Yuxiao Qu", "Amrith Setlur", "Ian Wu"),
+}
+
 LOCAL_POSTS = [entry for entry in POSTS if entry[-1] is not None]
 
 # Move a post back to POSTS to include it on the site again.
@@ -430,7 +441,8 @@ def post_badge(entry):
 def home_post(entry):
     url, title, byline, iso, _, summary, _ = entry
     post_id = "blog-" + slug(title)
-    authors = " ".join(PERSON_ID[a] for a in byline.split(", ") if a in PERSON_ID)
+    contributors = BLOG_TEAMS.get(byline, byline.split(", "))
+    authors = " ".join(PERSON_ID[a] for a in contributors if a in PERSON_ID)
     date = datetime.strptime(iso[:7], "%Y-%m").strftime("%b %Y") if len(iso) >= 7 else iso
     return f"""        <li data-post="{post_id}" data-kind="blog" data-authors="{authors}" hidden>
           <a class="row" href="{esc(url)}" aria-expanded="false" aria-controls="about-{post_id}"><span class="title">{post_badge(entry)}{title_html(title)}</span><span class="venue">Blog · <time datetime="{iso}">{date}</time></span></a>
