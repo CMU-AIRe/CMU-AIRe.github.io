@@ -674,6 +674,10 @@
     }
   },
   "people": {
+    "kevin-han": {
+      "file": "people/kevin-han.jpg",
+      "source": "https://kevinxhan.com/images/kevin.jpg"
+    },
     "niharika-pant": {
       "file": "people/niharika-pant.jpg",
       "source": "https://rchi-lab.github.io/images/members/niharika-pant.jpg"
