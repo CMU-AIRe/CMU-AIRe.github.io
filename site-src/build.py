@@ -177,6 +177,7 @@ SHOW_BLOG = True
 BLOG_LABEL = "Blog posts"
 
 # (URL or local filename, title, byline, ISO date, display date, summary, content file)
+# Write summaries in the lab's first-person voice and keep the original bylines.
 # Use None for the content file when the article lives on the author's site.
 NEW_POSTS = [
     ("https://maxsobolmark.com/optimist/",
@@ -195,8 +196,8 @@ NEW_POSTS = [
      "RIME: How to Train Memory Writing for Continual Learning",
      "Qixin Xu, Yuxiao Qu, Ian Wu, Aviral Kumar",
      "2026-11", "November 2026",
-     "What should an agent remember after finishing a task? RIME trains agents to write notes "
-     "by rewarding them for how well those notes help with later tasks.", None),
+     "What should an agent remember after finishing a task? With RIME, we reward agents "
+     "based on how much their notes help them solve later tasks.", None),
 ]
 
 POSTS = NEW_POSTS + [
@@ -205,38 +206,38 @@ POSTS = NEW_POSTS + [
      "LM Provers Team",
      "2026-02-15", "February 2026",
      "How can a model with four billion parameters write proofs for math olympiads? "
-     "The team explains how it trained QED-Nano with grading rubrics and taught it to summarize and revise long proofs.", None),
+     "We trained QED-Nano with grading rubrics and taught it to summarize and revise long proofs.", None),
     ("https://compute-optimal-rl-llm-scaling.github.io/",
      "IsoCompute Playbook: Optimally Scaling Sampling Compute for RL Training of LLMs",
      "Zhoujun Cheng, Yutao Xie, Yuxiao Qu, Amrith Setlur, Shibo Hao, Varad Pimpalkhute, Tongtong Liang, "
      "Feng Yao, Zhengzhong Liu, Eric Xing, Virginia Smith, Ruslan Salakhutdinov, Zhiting Hu, Taylor Killian, Aviral Kumar",
      "2026-01", "January 2026",
      "With a fixed training budget, should a model try more problems or sample more answers per problem? "
-     "The authors show how the best allocation changes as the budget grows.", None),
+     "We show how the best balance changes as the budget grows.", None),
     ("https://blog.ml.cmu.edu/2025/11/26/how-to-explore-to-scale-rl-training-of-llms-on-hard-problems/",
      "How to Explore to Scale RL Training of LLMs on Hard Problems?",
      "Yuxiao Qu, Amrith Setlur, Virginia Smith, Ruslan Salakhutdinov, Aviral Kumar",
      "2025-11-26", "November 2025",
      "When a model rarely finds a correct answer, it gets little feedback from training. "
-     "The authors show how combining existing skills or using hints can help it discover solutions.", None),
+     "We show how combining existing skills or using hints can help it discover solutions.", None),
     ("https://value-scaling.github.io/",
      "Scaling Laws for Value-Based RL",
      "Preston Fu, Oleh Rybkin, Aviral Kumar",
      "2025-09", "September 2025",
      "Results from small training runs can help predict how much a larger run will improve a policy. "
-     "Two studies examine how to divide compute between model size and training time.", None),
+     "In two studies, we examine how to divide compute between model size and training time.", None),
     ("https://pinnate-flare-8f3.notion.site/Sharpening-or-Discovery-RL-or-Meta-RL-How-RL-Improves-LLM-Reasoning-20628c119540805cac48e8492638d88e",
      "Sharpening or Discovery, RL or Meta RL? How RL Improves LLM Reasoning",
      "Amrith Setlur, Aviral Kumar",
      "2025-07", "July 2025",
      "Does reinforcement learning make familiar solutions more likely, or can it teach a model "
-     "to discover new ways of reasoning? The authors examine evidence for both effects.", None),
+     "to discover new ways of reasoning? We examine evidence for both effects.", None),
     ("https://blog.ml.cmu.edu/2025/01/08/optimizing-llm-test-time-compute-involves-solving-a-meta-rl-problem/",
      "Optimizing Test-Time Compute Involves Solving a Meta RL Problem",
      "Amrith Setlur, Yuxiao Qu, Matthew Yang, Lunjun Zhang, Virginia Smith, Aviral Kumar",
      "2025-01-08", "January 2025",
-     "How should a model spend extra time on a difficult question? Meta-reinforcement learning "
-     "gives it a way to learn from earlier attempts and decide what to try next.", None),
+     "How should a model spend extra time on a difficult question? We show how meta-reinforcement "
+     "learning helps it use earlier attempts to decide what to try next.", None),
 ]
 # Keep team bylines intact while linking posts to the credited lab members.
 BLOG_TEAMS = {
