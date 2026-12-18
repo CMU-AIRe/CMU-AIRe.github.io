@@ -2,9 +2,9 @@
 """Builds the AIRe Lab website.
 
 Everything you are likely to edit is in this folder:
-  - this file: people, news, the blog switch, page text;
+  - this file: people, the blog switch, page text;
   - papers/<year>.json: the publication list, one file per year;
-  - content/: blog post text (the blog is currently archived);
+  - content/: text of locally hosted blog posts;
   - manifest.json: which figure each paper shows (images live in ../media/papers/).
 
 Run from anywhere:  python3 site-src/build.py
@@ -16,6 +16,7 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from urllib.parse import urljoin
 
 HERE = Path(__file__).resolve().parent  # site-src/: the sources
 OUT = HERE.parent                         # the repository root: what the website serves
@@ -24,14 +25,14 @@ META = HERE / "papers"
 # ---------------------------------------------------------------- people
 
 # Lab members: (group, name, role, research interests, homepage, photo). Groups are shown in the
-# order they first appear here; within a group, people are sorted by first name when the site is built.
+# order they first appear here. The homepage and People page share the sorted list below.
 # A photo is a file in media/; until it exists the person gets a plain tile.
 MEMBERS = [
     ("Faculty", "Aviral Kumar", "Assistant Professor, Computer Science and Machine Learning", "",
      "https://aviralkumar2907.github.io/", "aviral.jpg"),
-    ("PhD students", "Bhavya Agrawalla", "PhD in Computer Science",
-     "Reinforcement learning algorithms with stronger predictive capabilities and theoretical guarantees.",
-     "https://agrawallabhavya.github.io/", "bhavya.jpg"),
+    ("PhD students", "Anikait Singh", "PhD student at Stanford",
+     "How AI agents explore new environments and adapt to open-ended research problems.",
+     "https://asap7772.github.io/", "people/anikait-singh.jpg"),
     ("PhD students", "Apurva Gandhi", "PhD in Computer Science",
      "Reinforcement learning, agents and multi-agent systems, LLMs and inference-time scaling.",
      "https://apga.github.io/", "people/apurva-gandhi.jpg"),
@@ -53,8 +54,6 @@ MEMBERS = [
     ("Master's and undergraduate students", "Saksham Singh", "MS in Machine Learning",
      "Autonomous RL in the real world for long-horizon manipulation tasks, and pre-training recipes for generalist robot policies.",
      "https://github.com/saksham002", "people/saksham-singh.jpg"),
-    ("Master's and undergraduate students", "Khush Agrawal", "MS in Robotics", "Machine learning and robotics.",
-     "https://khush3.github.io/", "khush.jpg"),
     ("Master's and undergraduate students", "Kshitiz", "MS in Robotics",
      "Reinforcement learning, robotic manipulation and autonomous self-improvement.",
      "https://kshitiz-1225.github.io/", "people/kshitiz.jpg"),
@@ -65,6 +64,8 @@ MEMBERS = [
      "https://yangphiliphan.com/", "people/philip-han.jpg"),
     ("Master's and undergraduate students", "Jojo Li", "Undergraduate researcher", "Robot learning for long-horizon manipulation tasks.",
      "https://www.linkedin.com/in/jojoli0430/", "people/jojo-li.jpg"),
+    ("Master's and undergraduate students", "Niharika Pant", "MS in Mechanical Engineering", "Robotics and controls.",
+     "https://www.linkedin.com/in/niharika-pant/", "people/niharika-pant.jpg"),
     ("Master's and undergraduate students", "Nir Pechuk", "BS in Computer Science",
      "Generalizing, data-efficient and exploratory reinforcement learning, especially in robotics.",
      "https://nirpechuk.github.io/", "people/nir-pechuk.jpg"),
@@ -77,49 +78,57 @@ MEMBERS = [
     ("Master's and undergraduate students", "Ivan Zhang", "BS in Computer Science",
      "Natural language and simulation-based methods for robot manipulation.",
      "https://enspikondplusplus.github.io/", "people/ivan-zhang.jpg"),
-    ("Affiliated researchers", "Vansh Kapoor", "Research assistant",
+    ("Affiliated researchers and collaborators", "Hao Bai", "PhD at UIUC", "",
+     "https://biechi.github.io/", "people/hao-bai.jpg"),
+    ("Affiliated researchers and collaborators", "Vansh Kapoor", "Research assistant",
      "Principled algorithms for RL and generative modeling, with applications to foundation model reasoning, post-training and robotics.",
      "https://vansh28kapoor.github.io/", "people/vansh-kapoor.jpg"),
-    ("Affiliated researchers", "Taeyoun Kim", "PhD at NYU",
+    ("Affiliated researchers and collaborators", "Taeyoun Kim", "PhD at NYU",
      "Using RL to understand model capability and complexity, and to optimize model training.",
      "https://danielkty.github.io/", "people/taeyoun-kim.jpg"),
-    ("Affiliated researchers", "Qixin Xu", "Visiting researcher", "Continual learning and agentic RL.",
+    ("Affiliated researchers and collaborators", "Violet Xiang", "PhD student at Stanford",
+     "AI for scientific discovery, test-time learning and creative writing.",
+     "https://violetxi.github.io/", "people/violet-xiang.jpg"),
+    ("Affiliated researchers and collaborators", "Qixin Xu", "Visiting researcher", "Continual learning and agentic RL.",
      "https://scholar.google.com/citations?user=AvbV0HcAAAAJ", "people/qixin-xu.jpg"),
-    ("Alumni", "Hao Bai", "PhD at UIUC", "",
-     "https://biechi.github.io/", "people/hao-bai.jpg"),
-    ("Alumni", "Matthew Y.R. Yang", "PhD at MIT", "",
+    ("Alumni", "Khush Agrawal", "MS in Robotics at CMU → Tesla Optimus", "",
+     "https://khush3.github.io/", "khush.jpg"),
+    ("Alumni", "Katie Kang", "PhD at Berkeley → Anthropic", "",
+     "http://katiekang.com/", "people/katie-kang.jpg"),
+    ("Alumni", "Oleg Rybkin", "Postdoc at Berkeley → Cursor / SpaceX AI", "",
+     "https://olehrybkin.com/", "people/oleg-rybkin.jpg"),
+    ("Alumni", "Amrith Setlur", "PhD at CMU → OpenAI → Faculty at Cornell Tech", "",
+     "https://ars22.github.io/", "people/amrith-setlur.jpg"),
+    ("Alumni", "Matthew Y.R. Yang", "MS in ML at CMU → PhD at MIT", "",
      "https://www.matthewyryang.com/", "matthew.jpg"),
 ]
 
 # Other spellings of members' names used in paper author lists, so their papers link to them.
 MEMBER_SPELLINGS = {
+    "Matthew Yang": "Matthew Y.R. Yang",
     "Matthew Y. R. Yang": "Matthew Y.R. Yang",
     "Jeffrey Yu": "Jeff Yu",
     "Jasmine Li": "Jojo Li",
+    "Oleh Rybkin": "Oleg Rybkin",
 }
 
-COLLABORATORS = [  # (name, affiliation, homepage, other spellings used in author lists)
-    ("Amrith Setlur", "PhD student at CMU", "https://scholar.google.com/citations?user=i7V1kJgAAAAJ&hl=en", []),
-    ("Mitsuhiko Nakamoto", "PhD student at UC Berkeley", "https://nakamotoo.github.io/", []),
-    ("Yifei Zhou", "PhD student at UC Berkeley", "https://yifeizhou02.github.io/", []),
-    ("Fahim Tajwar", "PhD student at CMU", "https://tajwarfahim.github.io/", []),
-    ("Anikait Singh", "PhD student at Stanford", "https://asap7772.github.io/", []),
-    ("Seohong Park", "PhD student at UC Berkeley", "https://seohong.me/", []),
-    ("Lunjun Zhang", "PhD student at University of Toronto", "https://lunjunzhang.github.io/", []),
-    ("Katie Kang", "PhD student at UC Berkeley", "http://katiekang.com/", []),
-    ("Oleh Rybkin", "Postdoctoral scholar at UC Berkeley", "https://people.eecs.berkeley.edu/~oleh/", []),
-    ("Paul Zhou", "PhD student at UC Berkeley", "https://zhouzypaul.github.io/", ["Zhiyuan Zhou"]),
-    ("Xinyang (Young) Geng", "Research Scientist at Google DeepMind", "https://young-geng.xyz/", ["Xinyang Geng"]),
-    ("Rishabh Agarwal", "Research Scientist at Google DeepMind", "https://agarwl.github.io/", []),
-    ("William Chen", "PhD student at UC Berkeley", "https://verityw.github.io/", []),
-]
+# Keep advising labels out of names used for paper matching and profile links.
+CO_ADVISED = {"Anikait Singh"}
 
-# Within each group, and among collaborators, list people alphabetically by first name.
+STUDENT_GROUPS = {"PhD students", "Master's and undergraduate students"}
+COMPOUND_SURNAMES = {"Nathan S. de Lara": "de Lara", "Max Sobol Mark": "Sobol Mark"}
 GROUP_ORDER = list(dict.fromkeys(m[0] for m in MEMBERS))
-MEMBERS.sort(key=lambda m: (GROUP_ORDER.index(m[0]), m[1].casefold()))
-COLLABORATORS.sort(key=lambda c: c[0].casefold())
 
-# The live Q-learning gridworld on the home page, shown under the news when enabled. Hidden for now; gridworld.js is kept.
+
+def member_sort_key(member):
+    group, name = member[:2]
+    surname = COMPOUND_SURNAMES.get(name, name.split()[-1]) if group in STUDENT_GROUPS else ""
+    return GROUP_ORDER.index(group), surname.casefold(), name.casefold()
+
+
+MEMBERS.sort(key=member_sort_key)
+
+# The optional Q-learning gridworld appears below the lab introduction.
 SHOW_GRIDWORLD = False
 
 
@@ -149,21 +158,74 @@ MEDIA = {
 SITE = "https://cmu-aire.github.io/"
 CONTACT = "aviralku@andrew.cmu.edu"
 
-# The blog is archived: its posts and code are kept, but no pages, feed, menu item or links
-# are built while this is False. Set it to True to bring the blog back.
-SHOW_BLOG = False
+# Show the blog index, navigation link and RSS feed.
+SHOW_BLOG = True
+BLOG_LABEL = "Blog posts"
 
-# Blog posts: (file name, title, author, ISO date, shown date, summary, content file)
-POSTS = [
+# (URL or local filename, title, byline, ISO date, display date, summary, content file)
+# Use None for the content file when the article lives on the author's site.
+NEW_POSTS = [
+    ("https://maxsobolmark.com/optimist/",
+     "Optimist: An Open-Source Model for Controlling Any Robot, Zero-Shot",
+     "Max Sobol Mark, Sreyas Venkataraman, Nir Pechuk, Alan Wei, Anthony Liang, Aviral Kumar",
+     "2026-12", "December 2026",
+     "Optimist predicts what a scene could look like next and uses that prediction to choose an action. "
+     "The team shows how this lets the same policy control robots it has never seen during training.", None),
+    ("https://violetxi.github.io/self-pretraining/",
+     "Self-Pretraining at Test Time Enables Self-Improvement",
+     "Violet Xiang, Muhammad Khalifa, Ian Wu, Apurva Gandhi, Nick Haber, Aviral Kumar",
+     "2026-12", "December 2026",
+     "Can a language model learn from its own notes? The authors test this idea on legal reasoning, "
+     "equation proving and assignments from a deep learning course.", None),
+    ("https://cmu-aire.github.io/RIME/",
+     "RIME: How to Train Memory Writing for Continual Learning",
+     "Qixin Xu, Yuxiao Qu, Ian Wu, Aviral Kumar",
+     "2026-11", "November 2026",
+     "What should an agent remember after finishing a task? RIME trains agents to write notes "
+     "by rewarding them for how well those notes help with later tasks.", None),
+]
+
+POSTS = NEW_POSTS + [
+    ("https://compute-optimal-rl-llm-scaling.github.io/",
+     "IsoCompute Playbook: Optimally Scaling Sampling Compute for RL Training of LLMs",
+     "Zhoujun Cheng, Yutao Xie, Yuxiao Qu, Amrith Setlur, Shibo Hao, Varad Pimpalkhute, Tongtong Liang, "
+     "Feng Yao, Zhengzhong Liu, Eric Xing, Virginia Smith, Ruslan Salakhutdinov, Zhiting Hu, Taylor Killian, Aviral Kumar",
+     "2026-01", "January 2026",
+     "With a fixed training budget, should a model try more problems or sample more answers per problem? "
+     "The authors show how the best allocation changes as the budget grows.", None),
+    ("https://blog.ml.cmu.edu/2025/11/26/how-to-explore-to-scale-rl-training-of-llms-on-hard-problems/",
+     "How to Explore to Scale RL Training of LLMs on Hard Problems?",
+     "Yuxiao Qu, Amrith Setlur, Virginia Smith, Ruslan Salakhutdinov, Aviral Kumar",
+     "2025-11-26", "November 2025",
+     "When a model rarely finds a correct answer, it gets little feedback from training. "
+     "The authors show how combining existing skills or using hints can help it discover solutions.", None),
+    ("https://value-scaling.github.io/",
+     "Scaling Laws for Value-Based RL",
+     "Preston Fu, Oleh Rybkin, Aviral Kumar",
+     "2025-09", "September 2025",
+     "Results from small training runs can help predict how much a larger run will improve a policy. "
+     "Two studies examine how to divide compute between model size and training time.", None),
+    ("https://pinnate-flare-8f3.notion.site/Sharpening-or-Discovery-RL-or-Meta-RL-How-RL-Improves-LLM-Reasoning-20628c119540805cac48e8492638d88e",
+     "Sharpening or Discovery, RL or Meta RL? How RL Improves LLM Reasoning",
+     "Amrith Setlur, Aviral Kumar",
+     "2025-07", "July 2025",
+     "Does reinforcement learning make familiar solutions more likely, or can it teach a model "
+     "to discover new ways of reasoning? The authors examine evidence for both effects.", None),
+    ("https://blog.ml.cmu.edu/2025/01/08/optimizing-llm-test-time-compute-involves-solving-a-meta-rl-problem/",
+     "Optimizing Test-Time Compute Involves Solving a Meta RL Problem",
+     "Amrith Setlur, Yuxiao Qu, Matthew Yang, Lunjun Zhang, Virginia Smith, Aviral Kumar",
+     "2025-01-08", "January 2025",
+     "How should a model spend extra time on a difficult question? Meta-reinforcement learning "
+     "gives it a way to learn from earlier attempts and decide what to try next.", None),
+]
+LOCAL_POSTS = [entry for entry in POSTS if entry[-1] is not None]
+
+# Move a post back to POSTS to include it on the site again.
+ARCHIVED_POSTS = [
     ("blog-rl-perspectives-2024.html", "Some Perspectives on Reinforcement Learning Research", "Aviral Kumar",
      "2025-01-01", "January 2025",
      "The guiding principles behind our research, and a summary of our work in 2024 on deep RL algorithms "
      "and RL for foundation models.", "rl-perspectives-2024.html"),
-]
-
-NEWS = [
-    ("2024-11", "Nov 2024", "Aviral was named one of five Samsung AI Researchers of the Year."),
-    ("2024-11", "Nov 2024", "Aviral received the AI2050 Early Career Fellowship from Schmidt Sciences."),
 ]
 
 
@@ -176,16 +238,13 @@ esc = html.escape
 PERSON_ID = {}  # every spelling of a name -> that person's id
 for _, name, *_ in MEMBERS:
     PERSON_ID[name] = slug(name)
+for spelling, name in MEMBER_SPELLINGS.items():
+    PERSON_ID[spelling] = PERSON_ID[name]
 
 
 def member_photo(file):
     """The photo's path under media/, or None while it has not been added yet."""
     return file if file and (OUT / "media" / file).exists() else None
-for spelling, name in MEMBER_SPELLINGS.items():
-    PERSON_ID[spelling] = slug(name)
-for name, _, _, other in COLLABORATORS:
-    for spelling in [name, *other]:
-        PERSON_ID[spelling] = slug(name)
 
 # ---------------------------------------------------------------- papers
 
@@ -203,7 +262,8 @@ def load_papers():
         for key, p in json.loads(path.read_text()).items():
             venue, note = short_venue(p.get("conference", ""))
             links = [(label, p.get(field)) for label, field in
-                     [("Paper", "arxiv"), ("Code", "code"), ("Project page", "website"), ("Video", "video")]]
+                     [("Paper", "arxiv"), ("OpenReview", "openreview"), ("Code", "code"),
+                      ("Project page", "website"), ("Video", "video")]]
             papers.append({
                 "key": key,
                 "id": slug(key),
@@ -225,7 +285,7 @@ PAPERS = load_papers()
 MARK = '<img src="media/logo.png" alt="" width="24" height="24">'  # the lab logo (images/logo.png, scaled down)
 
 NAV = [("Publications", "publications.html"), ("People", "people.html")] + \
-    ([("Blog", "blog.html")] if SHOW_BLOG else []) + [("Join", "join.html")]
+    ([(BLOG_LABEL, "blog.html")] if SHOW_BLOG else []) + [("Join", "join.html")]
 
 
 def page(filename, title, description, body, scripts, site_header=True, current=None, kind="website", data=None):
@@ -349,6 +409,25 @@ def home_paper(p):
         </li>"""
 
 
+def post_badge(entry):
+    return '<span class="post-new">New</span> ' if entry in NEW_POSTS else ""
+
+
+def home_post(entry):
+    url, title, byline, iso, _, summary, _ = entry
+    post_id = "blog-" + slug(title)
+    authors = " ".join(PERSON_ID[a] for a in byline.split(", ") if a in PERSON_ID)
+    date = datetime.strptime(iso[:7], "%Y-%m").strftime("%b %Y") if len(iso) >= 7 else iso
+    return f"""        <li data-post="{post_id}" data-kind="blog" data-authors="{authors}" hidden>
+          <a class="row" href="{esc(url)}" aria-expanded="false" aria-controls="about-{post_id}"><span class="title">{post_badge(entry)}{title_html(title)}</span><span class="venue">Blog · <time datetime="{iso}">{date}</time></span></a>
+          <div class="detail" id="about-{post_id}" inert><div>
+            <p class="summary">{esc(summary)}</p>
+            <p class="authors">{esc(byline)}</p>
+            <div class="meta"><a href="{esc(url)}">Read post</a></div>
+          </div></div>
+        </li>"""
+
+
 def person_photo(pid, photo=None):
     found = photo or (MANIFEST["people"].get(pid) or {}).get("file")
     if found:
@@ -356,8 +435,18 @@ def person_photo(pid, photo=None):
     return '<span class="blank" aria-hidden="true"></span>'
 
 
+def member_name(name):
+    return esc(name) + (' <small class="advising">(co-advised)</small>' if name in CO_ADVISED else "")
+
+
 def home():
-    papers = "\n".join(home_paper(p) for p in PAPERS)
+    # Include posts in chronological order when a person is selected.
+    work = [(p["when"].strftime("%Y-%m"), home_paper(p)) for p in PAPERS]
+    blog_tab = ""
+    if SHOW_BLOG:
+        work.extend((entry[3], home_post(entry)) for entry in POSTS)
+        blog_tab = f'<button type="button" data-show="blog" aria-pressed="false">{BLOG_LABEL}</button>'
+    rows = "\n".join(row for _, row in sorted(work, key=lambda item: item[0], reverse=True))
     world = """
     <figure class="world" data-gridworld>
       <svg role="img" aria-label="An agent learning the shortest route through a small maze by Q-learning"></svg>
@@ -372,15 +461,8 @@ def home():
             group = g
         roster.append(
             f'        <a class="person" href="people.html#{slug(name)}" data-person="{slug(name)}">'
-            f'{person_photo(slug(name), member_photo(photo))}<span>{esc(name)}</span></a>')
-    roster.append('        </div>\n        <div class="group"><h3>Collaborators</h3>')
-    for name, *_ in COLLABORATORS:
-        pid = slug(name)
-        roster.append(f'        <a class="person" href="people.html#{pid}" data-person="{pid}">{person_photo(pid)}<span>{esc(name)}</span></a>')
+            f'{person_photo(slug(name), member_photo(photo))}<span>{member_name(name)}</span></a>')
     roster.append("        </div>")
-
-    news = "\n".join(f'        <li><time datetime="{iso}">{label}</time><span>{text}</span></li>'
-                     for iso, label, text in NEWS)
 
     body = f"""<main class="wrap home" data-home>
   <div class="fold">
@@ -388,11 +470,7 @@ def home():
     <section class="intro" aria-labelledby="lab-name">
       <h1 id="lab-name">AIRe Lab @ CMU</h1>
       <p class="full-name">CMU Artificial Intelligence and Reinforcement Learning Lab</p>
-      <p class="lede">We develop machines that act intelligently and autonomously in open-world scenarios, building reinforcement learning and sequential decision-making algorithms for AI systems in the intersection of language, robotics, software agents, science and engineering, and more.</p>
-      <h2 class="col-head">News</h2>
-      <ul class="news">
-{news}
-      </ul>{world}
+      <p class="lede">We develop machines that act intelligently and autonomously in open-world scenarios, building reinforcement learning and sequential decision-making algorithms for AI systems in the intersection of language, robotics, software agents, science and engineering, and more.</p>{world}
     </section>
     <div class="photo-frame"><img class="group-photo" src="media/group.jpg" width="1200" height="900" alt="Members of the AIRe Lab around a long table at a group dinner"></div>
   </div>
@@ -413,17 +491,19 @@ def home():
       </div>
     </section>
 
-    <section class="col" aria-label="Papers">
+    <section class="col research" aria-label="Research">
       <div class="col-head">
         <div class="tabs" role="group" aria-label="Show">
           <button type="button" data-show="published" aria-pressed="true">Publications</button>
           <button type="button" data-show="preprints" aria-pressed="false">Preprints</button>
+          {blog_tab}
         </div>
         <a class="all" href="publications.html">All papers</a>
       </div>
       <div class="scroll">
+        <p class="empty-work" role="status" hidden></p>
         <ol class="papers">
-{papers}
+{rows}
         </ol>
       </div>
     </section>
@@ -456,7 +536,7 @@ def publications():
                 blocks.append("  </ol>")
             year = p["when"].year
             blocks.append(f"  <h2>{year}</h2>\n  <ol class=\"pubs\">")
-        target = next((url for label, url in p["links"] if label == "Project page"), None) or \
+        target = next((url for label, url in p["links"] if label in ("OpenReview", "Project page")), None) or \
             next((url for _, url in p["links"]), None)
         title = f'<a href="{esc(target)}">{esc(p["title"])}</a>' if target else esc(p["title"])
         meta = [f"<span>{venue_html(p['venue'])}</span>"] + ([f"<span>{esc(p['note'])}</span>"] if p["note"] else []) + \
@@ -502,28 +582,19 @@ def people():
             + (f'      <img src="media/{member_photo(photo)}" alt="" width="84" height="84" loading="lazy">\n'
                if member_photo(photo) else '      <span class="blank" aria-hidden="true"></span>\n') +
             f'      <div>\n'
-            f'        <h3><a href="{esc(url)}">{esc(name)}</a></h3>\n'
+            f'        <h3><a href="{esc(url)}">{member_name(name)}</a></h3>\n'
             + (f'        <p class="role">{esc(role)}</p>\n' if role else "")
             + (f'        <p>{esc(note)}</p>\n' if note else "") +
             f'      </div>\n'
             f'    </li>')
     blocks.append("  </ul>")
 
-    rows = []
-    for name, where, url, _ in COLLABORATORS:
-        pid = slug(name)
-        rows.append(f'    <li id="{pid}"><a href="{esc(url)}">{esc(name)}</a> <span class="soft">{esc(where)}</span></li>')
-
     body = f"""<main class="wrap page">
   <h1>People</h1>
 {chr(10).join(blocks)}
-  <h2>Close collaborators</h2>
-  <ul class="collab">
-{chr(10).join(rows)}
-  </ul>
 </main>"""
     return page("people.html", "AIRe People",
-                "Faculty, students and collaborators of the AIRe Lab at Carnegie Mellon University.", body, [], data=lab_data())
+                "Faculty, students, affiliated researchers, collaborators and alumni of the AIRe Lab at Carnegie Mellon University.", body, [], data=lab_data())
 
 
 # ---------------------------------------------------------------- structured data for search engines
@@ -557,20 +628,25 @@ def scholarly(p):
 
 # ---------------------------------------------------------------- blog
 
-def blog():
-    items = "\n".join(f"""    <li>
-      <a href="{file}"><h2>{esc(title)}</h2></a>
-      <p class="meta"><time datetime="{iso}">{shown}</time> <span>{esc(author)}</span></p>
+def blog_item(entry):
+    file, title, author, iso, shown, summary, _ = entry
+    source = " · CMU MLD Blog" if file.startswith("https://blog.ml.cmu.edu/") else ""
+    return f"""    <li>
+      <h2><a href="{esc(file)}"><span>{post_badge(entry)}{esc(title)}</span></a></h2>
+      <p class="meta"><span><time datetime="{iso}">{esc(shown)}</time>{source}</span> <span>{esc(author)}</span></p>
       <p>{esc(summary)}</p>
-    </li>""" for file, title, author, iso, shown, summary, _ in POSTS)
+    </li>"""
+
+
+def blog():
+    items = "\n".join(blog_item(entry) for entry in POSTS)
     body = f"""<main class="wrap page">
-  <h1>Blog</h1>
-  <p class="lede">Longer write-ups of what we are working on and how we think about it.</p>
+  <h1>{BLOG_LABEL}</h1>
   <ol class="posts">
 {items}
   </ol>
 </main>"""
-    return page("blog.html", "AIRe Blog",
+    return page("blog.html", f"AIRe {BLOG_LABEL}",
                 "Posts from the AIRe Lab at Carnegie Mellon University about reinforcement learning research.", body, [])
 
 
@@ -595,7 +671,7 @@ def post(entry):
 
     body = f"""<main class="wrap page post-page">
   <header class="post-head" id="top">
-    <p class="crumb"><a href="blog.html">Blog</a></p>
+    <p class="crumb"><a href="blog.html">{BLOG_LABEL}</a></p>
     <h1>{esc(title)}</h1>
     <p class="meta"><span>{esc(author)}</span> <time datetime="{iso}">{shown}</time> <span>{round(words / 230)} minute read</span></p>
   </header>
@@ -618,14 +694,21 @@ def post(entry):
 
 
 def feed():
-    items = "".join(f"""  <item>
+    items = []
+    for file, title, author, iso, _, summary, _ in POSTS:
+        link = esc(urljoin(SITE, file))
+        # RSS dates require a day. Some authors only give a month or year.
+        date = ""
+        if len(iso) == 10:
+            stamp = datetime.strptime(iso, "%Y-%m-%d").strftime("%a, %d %b %Y 00:00:00 GMT")
+            date = f"    <pubDate>{stamp}</pubDate>\n"
+        items.append(f"""  <item>
     <title>{esc(title)}</title>
-    <link>{SITE}{file}</link>
-    <guid>{SITE}{file}</guid>
-    <pubDate>{datetime.strptime(iso, "%Y-%m-%d").strftime("%a, %d %b %Y 00:00:00 GMT")}</pubDate>
-    <description>{esc(summary)}</description>
+    <link>{link}</link>
+    <guid>{link}</guid>
+{date}    <description>{esc(author)} — {esc(summary)}</description>
   </item>
-""" for file, title, _, iso, _, summary, _ in POSTS)
+""")
     return f"""<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
 <channel>
@@ -633,7 +716,7 @@ def feed():
   <link>{SITE}blog.html</link>
   <description>Posts from the AIRe Lab at Carnegie Mellon University.</description>
   <language>en</language>
-{items}</channel>
+{"".join(items)}</channel>
 </rss>
 """
 
@@ -666,7 +749,7 @@ def join():
 def sitemap():
     pages = ["", "publications.html", "people.html", "join.html"]
     if SHOW_BLOG:
-        pages += ["blog.html"] + [p[0] for p in POSTS]
+        pages += ["blog.html"] + [p[0] for p in LOCAL_POSTS]
     urls = "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in pages)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
 
@@ -704,7 +787,7 @@ if __name__ == "__main__":
                ("robots.txt", robots)]
     if SHOW_BLOG:
         outputs += [("blog.html", blog), ("feed.xml", feed)]
-        outputs += [(entry[0], lambda entry=entry: post(entry)) for entry in POSTS]
+        outputs += [(entry[0], lambda entry=entry: post(entry)) for entry in LOCAL_POSTS]
     outputs += [(old, lambda new=new: redirect(new)) for old, new in MOVED.items()]
     (OUT / "pages").mkdir(exist_ok=True)
     for name, build in outputs:

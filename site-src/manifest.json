@@ -1,5 +1,40 @@
 {
   "papers": {
+    "pesto": {
+      "file": "papers/pesto.png",
+      "width": 1000,
+      "height": 395,
+      "alt": "PESTO turns research papers into graphs, then uses missing research decisions as training tasks for a language model.",
+      "source": "https://arxiv.org/html/2612.15445v1/figures/teaser.png"
+    },
+    "lore": {
+      "file": "papers/lore.png",
+      "width": 1703,
+      "height": 517,
+      "alt": "Plots showing how often language models explore new approaches as reasoning progresses.",
+      "source": "https://arxiv.org/html/2612.13552v1/sec_3_octile_entropy_omission.png"
+    },
+    "iwam": {
+      "file": "papers/iwam.png",
+      "width": 1191,
+      "height": 731,
+      "alt": "Training diagram for iWAM showing how video model features guide robot actions.",
+      "source": "https://arxiv.org/html/2611.33141v1/iwam_training.png"
+    },
+    "exploratory_midtraining": {
+      "file": "papers/exploratory-midtraining.jpg",
+      "width": 1000,
+      "height": 570,
+      "alt": "Different paths a robot can take to disassemble the same LEGO structure.",
+      "source": "https://arxiv.org/html/2611.33130v1/fig01.png"
+    },
+    "regularized_score_centering": {
+      "file": "papers/regularized-score-centering.png",
+      "width": 780,
+      "height": 366,
+      "alt": "Regularized score centering and its effect on training rewards across agent tasks.",
+      "source": "https://arxiv.org/html/2611.21791v1/kl_role_agentic.png"
+    },
     "reward_conditioned_policies": {
       "file": "papers/reward-conditioned-policies.jpg",
       "width": 1000,
@@ -639,6 +674,14 @@
     }
   },
   "people": {
+    "niharika-pant": {
+      "file": "people/niharika-pant.jpg",
+      "source": "https://rchi-lab.github.io/images/members/niharika-pant.jpg"
+    },
+    "oleg-rybkin": {
+      "file": "people/oleg-rybkin.jpg",
+      "source": "https://olehrybkin.com/olehrybkin.webp"
+    },
     "amrith-setlur": {
       "file": "people/amrith-setlur.jpg",
       "source": "https://ars22.github.io/images/new_small_profile_pic.jpg"
@@ -658,6 +701,10 @@
     "anikait-singh": {
       "file": "people/anikait-singh.jpg",
       "source": "https://asap7772.github.io/static/images/profile.jpg"
+    },
+    "violet-xiang": {
+      "file": "people/violet-xiang.jpg",
+      "source": "https://violetxi.github.io/images/profile-0726.jpg"
     },
     "seohong-park": {
       "file": "people/seohong-park.jpg",

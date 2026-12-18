@@ -55,7 +55,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .label h2 { font-size: inherit; font-weight: 400; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* Home: who we are and the news beside the group photo; below, people and papers side by side */
+/* Home page */
 .home { padding-block: 10px 40px; }
 /* The group photo sits beside the introduction, centred on it */
 .top-band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px 56px; align-items: center; }
@@ -82,7 +82,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .intro .lede { margin-top: 16px; color: #4a4f58; font-size: 1rem; line-height: 1.55; max-width: 36em; }
 .intro .also { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; font-size: 0.95rem; }
 
-/* Column headings: one style for all three. Ones that lead somewhere are underlined like any link. */
+/* People and papers column headings */
 .col-head { display: flex; gap: 20px; align-items: baseline; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 1.02rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.005em; }
 /* "Check out our work": sits centred under the maze, at the bottom of the first screen */
 .fold-actions { align-self: center; display: flex; align-items: center; gap: 10px; margin-top: 22px; }
@@ -95,12 +95,11 @@ footer ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .round-toggle:hover { border-color: var(--accent); color: var(--accent-ink); }
 .round-toggle svg { width: 12px; height: 12px; fill: currentColor; }
 .round-toggle[hidden] { display: none; }
-.lists { scroll-margin-top: 24px; }
+.lists, .research { scroll-margin-top: 24px; }
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.intro .col-head { margin-top: 24px; margin-bottom: 8px; padding-bottom: 8px; }
-.col-head .all { margin-left: auto; font-size: 0.9rem; font-weight: 400; color: var(--soft); }
-.tabs { display: flex; gap: 20px; }
+.col-head .all { margin-left: auto; font-size: 0.9rem; font-weight: 400; color: var(--soft); white-space: nowrap; }
+.tabs { display: flex; gap: 20px; white-space: nowrap; }
 .tabs button { font: inherit; letter-spacing: inherit; color: var(--soft); background: none; border: 0; padding: 0; cursor: pointer; transition: color 0.2s; }
 .tabs button:hover, .tabs button[aria-pressed="true"] { color: var(--ink); }
 .tabs button, .col-head > a:first-child { position: relative; }
@@ -117,7 +116,6 @@ html { scroll-behavior: smooth; }
 .scroll .end { margin: 14px 0 28px; font-size: 0.9rem; }
 
 .world { flex: none; margin-top: 20px; width: min(100%, 220px); }
-/* On short screens the news comes first; the gridworld only appears where it fits. */
 .world svg { width: 100%; height: auto; transition: opacity 0.45s ease; }
 .gw-cell { cursor: pointer; transition: fill 0.5s ease; }
 .gw-arrow, .gw-start, .gw-trail, .gw-agent { pointer-events: none; }
@@ -126,17 +124,15 @@ html { scroll-behavior: smooth; }
 .gw-trail { fill: none; stroke: var(--ink); stroke-width: 1.6px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .gw-agent { fill: var(--ink); }
 
-.news { font-size: 0.9rem; }
-.news li { display: grid; grid-template-columns: 5.4em 1fr; gap: 0 8px; }
-.news li + li { margin-top: 6px; }
-.news time { color: var(--accent); font-variant-numeric: tabular-nums; }
-
 .papers .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; padding-block: 9px; text-decoration: none; font-size: 0.9rem; line-height: 1.45; color: #3d4048; }
 .papers .title strong { font-size: 1.04rem; font-weight: 600; color: var(--ink); }
 .papers .title strong.whole { font-size: 0.98rem; font-weight: 600; } /* a whole title, a touch smaller so it does not shout */
 .open .row, .open .title strong, .open .title { color: var(--accent-ink); }
 .award { color: var(--award); font-weight: 500; }
 .papers .venue { color: var(--soft); font-size: 0.8rem; white-space: nowrap; }
+.papers .post-new { padding: 2px 5px; font-size: 0.63rem; margin-right: 2px; }
+.papers .summary { font-size: 0.92rem; color: #3d4048; }
+.empty-work { margin-top: 9px; color: var(--soft); font-size: 0.92rem; }
 .papers li[hidden] { display: none; }
 .papers li.enter { animation: drop-in 0.32s ease both; }
 @keyframes drop-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
@@ -155,6 +151,7 @@ html { scroll-behavior: smooth; }
 .roster .group:first-child h3 { margin-top: 0; }
 .roster .group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
 .roster h3 { grid-column: 1 / -1; }
+.advising { white-space: nowrap; font-weight: 400; color: var(--soft); }
 .roster a { display: flex; align-items: center; gap: 10px; padding-block: 4px; text-decoration: none; font-size: 0.92rem; line-height: 1.25; }
 .roster img, .roster .blank { flex: none; width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: var(--tile); }
 .roster a { border-radius: 8px; margin-inline: -6px; padding-inline: 6px; transition: background-color 0.2s, opacity 0.25s; }
@@ -179,7 +176,7 @@ html { scroll-behavior: smooth; }
 .pubs { max-width: 980px; }
 .pubs li { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 0 28px; align-items: start; padding-block: 16px; scroll-margin-top: 24px; }
 .pubs li:target h3 { color: var(--accent); }
-.thumb { aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; overflow: hidden; }
+.thumb { aspect-ratio: 16 / 9; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 6px; border: 1px solid var(--line); border-radius: 6px; background: #fff; overflow: hidden; }
 .thumb img { width: 100%; height: 100%; object-fit: contain; }
 .thumb.empty { background: var(--tile); border-color: transparent; }
 .thumb.empty span { color: var(--soft); font-size: 0.95rem; font-weight: 500; text-align: center; padding: 0 12px; }
@@ -197,33 +194,41 @@ html { scroll-behavior: smooth; }
 .members ul { margin-top: 8px; font-size: 0.9rem; }
 .members ul li { display: block; }
 .members ul li + li { margin-top: 3px; }
-.collab { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 56px; max-width: 980px; font-size: 0.95rem; }
-.collab li { scroll-margin-top: 24px; }
 
 @media (max-width: 1040px) {
   .top-band, .lists { grid-template-columns: minmax(0, 1fr); }
   .photo-frame { height: auto; max-width: none; }
+  .lists .research { order: -1; }
 
   .lists .people .scroll { height: auto; }
   .lists .scroll { height: 70vh; }
 }
 @media (max-width: 700px) {
   .wrap { padding-inline: 18px; }
+  .research .col-head, .tabs { gap: 12px; }
   .home { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
   .roster .group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .members, .collab { grid-template-columns: minmax(0, 1fr); }
+  .members { grid-template-columns: minmax(0, 1fr); }
   .papers .row { grid-template-columns: minmax(0, 1fr); }
   .pubs li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .thumb { max-width: 420px; }
+}
+@media (max-width: 370px) {
+  .top nav ul { column-gap: 16px; }
+  .research .col-head { font-size: 0.9rem; }
+  .research .col-head, .tabs { gap: 8px; }
+  .research .all { font-size: 0.8rem; }
 }
 
 /* Blog index */
 .posts { max-width: 760px; margin-top: 40px; }
 .posts li { padding-block: 22px; border-top: 1px solid var(--line); }
-.posts a { text-decoration: none; }
-.posts h2 { margin: 0; font-size: 1.3rem; font-weight: 500; letter-spacing: -0.012em; color: var(--ink); }
-.posts a:hover h2 { color: var(--accent); }
+.posts h2 { margin: 0; font-size: 1.3rem; line-height: 1.3; font-weight: 500; letter-spacing: -0.012em; color: var(--ink); text-wrap: balance; }
+.posts h2 a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; text-decoration: none; }
+.posts h2 a[href^="https://"]::after { content: "↗" / ""; color: var(--accent); font-size: 1.1rem; }
+.post-new { display: inline-block; vertical-align: 0.2em; margin-right: 4px; padding: 4px 8px; border-radius: 5px; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.07em; line-height: 1.2; text-transform: uppercase; }
 .posts .meta, .post .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--soft); font-size: 0.9rem; }
+.posts time { color: var(--accent); }
 .posts p:last-child { margin-top: 8px; color: #4a4f58; max-width: 40em; }
 
 /* Long-form pages: a blog post or the join page */

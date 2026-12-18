@@ -1,4 +1,101 @@
 {
+  "pesto": {
+    "title": "Training LLMs to Guide Research by Studying AI Research Papers",
+    "authors": [
+      "Yuxiao Qu",
+      "David Acuna",
+      "Jan Kautz",
+      "Ruslan Salakhutdinov",
+      "Aviral Kumar"
+    ],
+    "conference": "arXiv 2026",
+    "date": "December 2026",
+    "website": "https://cohenqu.github.io/pesto.github.io/",
+    "arxiv": "https://arxiv.org/abs/2612.15445",
+    "code": "",
+    "video": "",
+    "source": "https://arxiv.org/abs/2612.15445"
+  },
+  "lore": {
+    "title": "Training Language Models to Orchestrate Their Own Exploration",
+    "authors": [
+      "Ian Wu",
+      "Yuxiao Qu",
+      "Amrith Setlur",
+      "Shilun Li",
+      "Xuandi Ren",
+      "Satyaki Chakraborty",
+      "Venkatesan Guruswami",
+      "Aviral Kumar"
+    ],
+    "conference": "ICLR 2027",
+    "date": "December 2026",
+    "website": "https://cmu-aire.github.io/LOrE/",
+    "arxiv": "https://arxiv.org/abs/2612.13552",
+    "code": "https://github.com/IanYHWu/LOrE",
+    "video": "",
+    "source": "https://arxiv.org/abs/2612.13552"
+  },
+  "iwam": {
+    "title": "iWAM: Efficient Action Prediction from World Models without Explicit Future Prediction",
+    "authors": [
+      "Vansh Kapoor",
+      "Max Sobol Mark",
+      "Sreyas Venkataraman",
+      "Max Simchowitz",
+      "Aviral Kumar"
+    ],
+    "conference": "arXiv 2026",
+    "date": "November 2026",
+    "website": "https://vansh28kapoor.github.io/iwam.github.io/",
+    "arxiv": "https://arxiv.org/abs/2611.33141",
+    "code": "",
+    "video": "",
+    "source": "https://arxiv.org/abs/2611.33141"
+  },
+  "exploratory_midtraining": {
+    "title": "Exploratory Midtraining for Robot Policies",
+    "authors": [
+      "Kshitiz",
+      "Zheyuan Hu",
+      "Robyn Wu",
+      "Yizhou Li",
+      "Yunchu Zhang",
+      "Vattanary Tevy",
+      "Kavya Tayal",
+      "Shawn Yin",
+      "Aykut Onol",
+      "Kushal Arora",
+      "Dhruv Shah",
+      "Abhishek Gupta",
+      "Zackory Erickson",
+      "Aviral Kumar"
+    ],
+    "conference": "ICLR 2027",
+    "date": "November 2026",
+    "website": "https://kshitiz-1225.github.io/exploratory-midtraining-robot-policies/",
+    "arxiv": "https://arxiv.org/abs/2611.33130",
+    "code": "",
+    "video": "",
+    "source": "https://arxiv.org/abs/2611.33130"
+  },
+  "regularized_score_centering": {
+    "title": "Regularized Score Centering",
+    "authors": [
+      "Hao Bai",
+      "Chenlu Ye",
+      "Xuanchang Zhang",
+      "Aviral Kumar",
+      "Tong Zhang"
+    ],
+    "conference": "arXiv 2026",
+    "date": "November 2026",
+    "website": "https://biechi.github.io/blog/rsc/",
+    "arxiv": "https://arxiv.org/abs/2611.21791",
+    "code": "https://github.com/BiEchi/rsc",
+    "video": "",
+    "source": "https://arxiv.org/abs/2611.21791"
+  },
   "ideataste": {
     "title": "IdeaTaste: Do LLMs Share the Research Taste of Human Researchers?",
     "authors": [
@@ -9,7 +106,7 @@
       "Aviral Kumar",
       "Chenyan Xiong"
     ],
-    "conference": "arXiv 2026",
+    "conference": "ICLR 2027",
     "date": "November 2026",
     "website": "",
     "arxiv": "https://arxiv.org/abs/2611.03424",
@@ -18,7 +115,7 @@
     "source": "https://arxiv.org/abs/2611.03424"
   },
   "librarian_agents": {
-    "title": "Librarian Agents: Training LLMs to Curate Long-Context Workspaces that Anticipate Future Queries",
+    "title": "Librarian Agents: Anticipatory Filesystem Construction via Reinforcement Learning",
     "authors": [
       "Anikait Singh",
       "Teresa Zhang",
@@ -29,9 +126,10 @@
     ],
     "conference": "arXiv 2026",
     "date": "October 2026",
-    "website": "",
+    "website": "https://librarian-agents.github.io/",
     "arxiv": "https://arxiv.org/abs/2610.22273",
-    "code": "",
+    "openreview": "https://openreview.net/forum?id=8Ht042zrRU",
+    "code": "https://github.com/teresaz05/librarian-agents",
     "video": "",
     "source": "https://arxiv.org/abs/2610.22273"
   },
@@ -62,7 +160,7 @@
       "Zackory Erickson",
       "Aviral Kumar"
     ],
-    "conference": "arXiv 2026",
+    "conference": "ICLR 2027",
     "date": "September 2026",
     "website": "https://saksham002.github.io/seeq/",
     "arxiv": "https://arxiv.org/abs/2609.22085",
@@ -98,7 +196,7 @@
       "Zackory Erickson",
       "Aviral Kumar"
     ],
-    "conference": "arXiv 2026",
+    "conference": "CoRL 2026",
     "date": "August 2026",
     "website": "",
     "arxiv": "https://arxiv.org/abs/2608.26053",
@@ -146,7 +244,7 @@
       "Taeyoun Kim",
       "Aviral Kumar"
     ],
-    "conference": "arXiv 2026",
+    "conference": "ICLR 2027",
     "date": "June 2026",
     "website": "",
     "arxiv": "https://arxiv.org/abs/2606.31748",
@@ -163,7 +261,7 @@
       "Nick Haber",
       "Aviral Kumar"
     ],
-    "conference": "arXiv 2026",
+    "conference": "COLM 2026",
     "date": "June 2026",
     "website": "",
     "arxiv": "https://arxiv.org/abs/2606.17024",
@@ -198,7 +296,7 @@
       "Aviral Kumar",
       "Graham Neubig"
     ],
-    "conference": "arXiv 2026",
+    "conference": "COLM 2026",
     "date": "May 2026",
     "website": "",
     "arxiv": "https://arxiv.org/abs/2605.06639",
@@ -219,7 +317,7 @@
       "Lewis Tunstall",
       "Aviral Kumar"
     ],
-    "conference": "arXiv 2026",
+    "conference": "COLM 2026",
     "date": "April 2026",
     "website": "",
     "arxiv": "https://arxiv.org/abs/2604.04898",

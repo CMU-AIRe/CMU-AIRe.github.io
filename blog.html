@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIRe Blog posts</title>
+<meta name="description" content="Posts from the AIRe Lab at Carnegie Mellon University about reinforcement learning research.">
+<link rel="canonical" href="https://cmu-aire.github.io/blog.html">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="alternate" type="application/rss+xml" title="AIRe Lab blog" href="feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cmu-aire.github.io/blog.html">
+<meta property="og:site_name" content="AIRe Lab">
+<meta property="og:title" content="AIRe Blog posts">
+<meta property="og:description" content="Posts from the AIRe Lab at Carnegie Mellon University about reinforcement learning research.">
+<meta property="og:image" content="https://cmu-aire.github.io/media/group.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="index.html" aria-label="AIRe Lab home">
+    <img src="media/logo.png" alt="" width="24" height="24">
+    AIRe Lab
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="publications.html">Publications</a></li>
+      <li><a href="people.html">People</a></li>
+      <li><a href="blog.html" aria-current="page">Blog posts<span class="nav-mark" aria-hidden="true"></span></a></li>
+      <li><a href="join.html">Join</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap page">
+  <h1>Blog posts</h1>
+  <ol class="posts">
+    <li>
+      <h2><a href="https://maxsobolmark.com/optimist/"><span><span class="post-new">New</span> Optimist: An Open-Source Model for Controlling Any Robot, Zero-Shot</span></a></h2>
+      <p class="meta"><span><time datetime="2026-12">December 2026</time></span> <span>Max Sobol Mark, Sreyas Venkataraman, Nir Pechuk, Alan Wei, Anthony Liang, Aviral Kumar</span></p>
+      <p>Optimist predicts what a scene could look like next and uses that prediction to choose an action. The team shows how this lets the same policy control robots it has never seen during training.</p>
+    </li>
+    <li>
+      <h2><a href="https://violetxi.github.io/self-pretraining/"><span><span class="post-new">New</span> Self-Pretraining at Test Time Enables Self-Improvement</span></a></h2>
+      <p class="meta"><span><time datetime="2026-12">December 2026</time></span> <span>Violet Xiang, Muhammad Khalifa, Ian Wu, Apurva Gandhi, Nick Haber, Aviral Kumar</span></p>
+      <p>Can a language model learn from its own notes? The authors test this idea on legal reasoning, equation proving and assignments from a deep learning course.</p>
+    </li>
+    <li>
+      <h2><a href="https://cmu-aire.github.io/RIME/"><span><span class="post-new">New</span> RIME: How to Train Memory Writing for Continual Learning</span></a></h2>
+      <p class="meta"><span><time datetime="2026-11">November 2026</time></span> <span>Qixin Xu, Yuxiao Qu, Ian Wu, Aviral Kumar</span></p>
+      <p>What should an agent remember after finishing a task? RIME trains agents to write notes by rewarding them for how well those notes help with later tasks.</p>
+    </li>
+    <li>
+      <h2><a href="https://compute-optimal-rl-llm-scaling.github.io/"><span>IsoCompute Playbook: Optimally Scaling Sampling Compute for RL Training of LLMs</span></a></h2>
+      <p class="meta"><span><time datetime="2026-01">January 2026</time></span> <span>Zhoujun Cheng, Yutao Xie, Yuxiao Qu, Amrith Setlur, Shibo Hao, Varad Pimpalkhute, Tongtong Liang, Feng Yao, Zhengzhong Liu, Eric Xing, Virginia Smith, Ruslan Salakhutdinov, Zhiting Hu, Taylor Killian, Aviral Kumar</span></p>
+      <p>With a fixed training budget, should a model try more problems or sample more answers per problem? The authors show how the best allocation changes as the budget grows.</p>
+    </li>
+    <li>
+      <h2><a href="https://blog.ml.cmu.edu/2025/11/26/how-to-explore-to-scale-rl-training-of-llms-on-hard-problems/"><span>How to Explore to Scale RL Training of LLMs on Hard Problems?</span></a></h2>
+      <p class="meta"><span><time datetime="2025-11-26">November 2025</time> · CMU MLD Blog</span> <span>Yuxiao Qu, Amrith Setlur, Virginia Smith, Ruslan Salakhutdinov, Aviral Kumar</span></p>
+      <p>When a model rarely finds a correct answer, it gets little feedback from training. The authors show how combining existing skills or using hints can help it discover solutions.</p>
+    </li>
+    <li>
+      <h2><a href="https://value-scaling.github.io/"><span>Scaling Laws for Value-Based RL</span></a></h2>
+      <p class="meta"><span><time datetime="2025-09">September 2025</time></span> <span>Preston Fu, Oleh Rybkin, Aviral Kumar</span></p>
+      <p>Results from small training runs can help predict how much a larger run will improve a policy. Two studies examine how to divide compute between model size and training time.</p>
+    </li>
+    <li>
+      <h2><a href="https://pinnate-flare-8f3.notion.site/Sharpening-or-Discovery-RL-or-Meta-RL-How-RL-Improves-LLM-Reasoning-20628c119540805cac48e8492638d88e"><span>Sharpening or Discovery, RL or Meta RL? How RL Improves LLM Reasoning</span></a></h2>
+      <p class="meta"><span><time datetime="2025-07">July 2025</time></span> <span>Amrith Setlur, Aviral Kumar</span></p>
+      <p>Does reinforcement learning make familiar solutions more likely, or can it teach a model to discover new ways of reasoning? The authors examine evidence for both effects.</p>
+    </li>
+    <li>
+      <h2><a href="https://blog.ml.cmu.edu/2025/01/08/optimizing-llm-test-time-compute-involves-solving-a-meta-rl-problem/"><span>Optimizing Test-Time Compute Involves Solving a Meta RL Problem</span></a></h2>
+      <p class="meta"><span><time datetime="2025-01-08">January 2025</time> · CMU MLD Blog</span> <span>Amrith Setlur, Yuxiao Qu, Matthew Yang, Lunjun Zhang, Virginia Smith, Aviral Kumar</span></p>
+      <p>How should a model spend extra time on a difficult question? Meta-reinforcement learning gives it a way to learn from earlier attempts and decide what to try next.</p>
+    </li>
+  </ol>
+</main>
+
+<footer class="wrap">
+  <span>AIRe Lab, School of Computer Science, Carnegie Mellon University</span>
+  <ul>
+    <li><a href="mailto:aviralku@andrew.cmu.edu">Contact</a></li>
+    <li><a href="https://github.com/CMU-AIRe">GitHub</a></li>
+    <li><a href="feed.xml">Blog feed</a></li>
+  </ul>
+</footer>
+
+
+</body>
+</html>
