@@ -72,6 +72,9 @@ MEMBERS = [
     ("Master's and undergraduate students", "Nir Pechuk", "BS in Computer Science",
      "Generalizing, data-efficient and exploratory reinforcement learning, especially in robotics.",
      "https://nirpechuk.github.io/", "people/nir-pechuk.jpg"),
+    ("Master's and undergraduate students", "Alan Wei", "Undergraduate researcher",
+     "Robot learning and reasoning with language.",
+     "https://www.linkedin.com/in/liminwei/", "people/alan-wei.jpg"),
     ("Master's and undergraduate students", "Robyn Wu", "Undergraduate researcher", "Robot learning.",
      "https://www.linkedin.com/in/robynwuprofile/", "people/robyn-wu.jpg"),
     ("Master's and undergraduate students", "Gene Yang", "Undergraduate researcher", "How models can do research.",
@@ -119,6 +122,7 @@ MEMBER_SPELLINGS = {
     "Matthew Y. R. Yang": "Matthew Y.R. Yang",
     "Jeffrey Yu": "Jeff Yu",
     "Yizhou Li": "Jojo Li",
+    "Limin Wei": "Alan Wei",
     "Oleh Rybkin": "Oleg Rybkin",
 }
 
