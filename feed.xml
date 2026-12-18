@@ -9,13 +9,13 @@
     <title>Optimist: An Open-Source Model for Controlling Any Robot, Zero-Shot</title>
     <link>https://maxsobolmark.com/optimist/</link>
     <guid>https://maxsobolmark.com/optimist/</guid>
-    <description>Max Sobol Mark, Sreyas Venkataraman, Nir Pechuk, Alan Wei, Anthony Liang, Aviral Kumar — Optimist predicts what a scene could look like next and uses that prediction to choose an action. The team shows how this lets the same policy control robots it has never seen during training.</description>
+    <description>Max Sobol Mark, Sreyas Venkataraman, Nir Pechuk, Alan Wei, Anthony Liang, Aviral Kumar — Optimist predicts what a scene could look like next and uses that prediction to choose an action. We show that this lets the robot policy work on hardware it never saw during training.</description>
   </item>
   <item>
     <title>Self-Pretraining at Test Time Enables Self-Improvement</title>
     <link>https://violetxi.github.io/self-pretraining/</link>
     <guid>https://violetxi.github.io/self-pretraining/</guid>
-    <description>Violet Xiang, Muhammad Khalifa, Ian Wu, Apurva Gandhi, Nick Haber, Aviral Kumar — Can a language model learn from its own notes? The authors test this idea on legal reasoning, equation proving and assignments from a deep learning course.</description>
+    <description>Violet Xiang, Muhammad Khalifa, Ian Wu, Apurva Gandhi, Nick Haber, Aviral Kumar — Can a language model learn from its own notes? We test this idea on legal reasoning, equation proving and assignments from a deep learning course.</description>
   </item>
   <item>
     <title>RIME: How to Train Memory Writing for Continual Learning</title>

@@ -184,12 +184,12 @@ NEW_POSTS = [
      "Max Sobol Mark, Sreyas Venkataraman, Nir Pechuk, Alan Wei, Anthony Liang, Aviral Kumar",
      "2026-12", "December 2026",
      "Optimist predicts what a scene could look like next and uses that prediction to choose an action. "
-     "The team shows how this lets the same policy control robots it has never seen during training.", None),
+     "We show that this lets the robot policy work on hardware it never saw during training.", None),
     ("https://violetxi.github.io/self-pretraining/",
      "Self-Pretraining at Test Time Enables Self-Improvement",
      "Violet Xiang, Muhammad Khalifa, Ian Wu, Apurva Gandhi, Nick Haber, Aviral Kumar",
      "2026-12", "December 2026",
-     "Can a language model learn from its own notes? The authors test this idea on legal reasoning, "
+     "Can a language model learn from its own notes? We test this idea on legal reasoning, "
      "equation proving and assignments from a deep learning course.", None),
     ("https://cmu-aire.github.io/RIME/",
      "RIME: How to Train Memory Writing for Continual Learning",
