@@ -101,6 +101,8 @@ MEMBERS = [
      "https://agrawallabhavya.github.io/", "bhavya.jpg"),
     ("Alumni", "Khush Agrawal", "MS in Robotics at CMU → Tesla Optimus", "",
      "https://khush3.github.io/", "khush.jpg"),
+    ("Alumni", "Preston Fu", "BS in CS at Berkeley → PhD at UW", "",
+     "https://www.prestonfu.com/", "people/preston-fu.jpg"),
     ("Alumni", "Katie Kang", "PhD at Berkeley → Anthropic", "",
      "http://katiekang.com/", "people/katie-kang.jpg"),
     ("Alumni", "Oleg Rybkin", "Postdoc at Berkeley → Cursor / SpaceX AI", "",
