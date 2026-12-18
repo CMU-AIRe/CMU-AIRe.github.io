@@ -91,6 +91,8 @@ MEMBERS = [
      "https://violetxi.github.io/", "people/violet-xiang.jpg"),
     ("Affiliated researchers and collaborators", "Qixin Xu", "Visiting researcher", "Continual learning and agentic RL.",
      "https://scholar.google.com/citations?user=AvbV0HcAAAAJ", "people/qixin-xu.jpg"),
+    ("Alumni", "Bhavya Agrawalla", "", "",
+     "https://agrawallabhavya.github.io/", "bhavya.jpg"),
     ("Alumni", "Khush Agrawal", "MS in Robotics at CMU → Tesla Optimus", "",
      "https://khush3.github.io/", "khush.jpg"),
     ("Alumni", "Katie Kang", "PhD at Berkeley → Anthropic", "",
