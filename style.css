@@ -17,7 +17,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 400 16px/1.55 "Hanken Grotesk", system-ui, sans-serif;
+  font: 400 1.0625rem/1.55 "Hanken Grotesk", system-ui, sans-serif;
 }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration-color: var(--accent-line); text-underline-offset: 0.22em; text-decoration-thickness: 1px; }
@@ -79,7 +79,7 @@ footer ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
 .intro { padding-top: 0; }
 .intro .full-name { margin-top: 10px; color: #4a4f58; font-size: 1.1rem; line-height: 1.35; }
 .intro h1 { margin-top: 0; font-size: clamp(2.2rem, 1.2rem + 2.2vw, 3rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.03em; }
-.intro .lede { margin-top: 16px; color: #4a4f58; font-size: 1rem; line-height: 1.55; max-width: 36em; }
+.intro .lede { margin-top: 16px; color: #4a4f58; font-size: 1.0625rem; line-height: 1.55; max-width: 36em; }
 .intro .also { display: flex; flex-wrap: wrap; gap: 4px 22px; margin-top: 14px; font-size: 0.95rem; }
 
 /* People and papers column headings */
@@ -124,14 +124,14 @@ html { scroll-behavior: smooth; }
 .gw-trail { fill: none; stroke: var(--ink); stroke-width: 1.6px; vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
 .gw-agent { fill: var(--ink); }
 
-.papers .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; padding-block: 9px; text-decoration: none; font-size: 0.9rem; line-height: 1.45; color: #3d4048; }
-.papers .title strong { font-size: 1.04rem; font-weight: 600; color: var(--ink); }
-.papers .title strong.whole { font-size: 0.98rem; font-weight: 600; } /* a whole title, a touch smaller so it does not shout */
+.papers .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: baseline; padding-block: 9px; text-decoration: none; font-size: 0.96rem; line-height: 1.45; color: #3d4048; }
+.papers .title strong { font-size: 1.0625rem; font-weight: 600; color: var(--ink); }
+.papers .title strong.whole { font-size: 1rem; font-weight: 600; } /* a whole title, a touch smaller so it does not shout */
 .open .row, .open .title strong, .open .title { color: var(--accent-ink); }
 .award { color: var(--award); font-weight: 500; }
-.papers .venue { color: var(--soft); font-size: 0.8rem; white-space: nowrap; }
+.papers .venue { color: var(--soft); font-size: 0.88rem; white-space: nowrap; }
 .papers .post-new { padding: 2px 5px; font-size: 0.63rem; margin-right: 2px; }
-.papers .summary { font-size: 0.92rem; color: #3d4048; }
+.papers .summary { font-size: 1rem; color: #3d4048; }
 .empty-work { margin-top: 9px; color: var(--soft); font-size: 0.92rem; }
 .papers li[hidden] { display: none; }
 .papers li.enter { animation: drop-in 0.32s ease both; }
@@ -144,16 +144,17 @@ html { scroll-behavior: smooth; }
 .open .detail { grid-template-rows: 1fr; }
 .preview { margin-top: 6px; padding: 10px; border: 1px solid var(--accent-line); border-radius: 8px; background: #fff; }
 .preview > * { width: 100%; height: auto; max-height: 300px; object-fit: contain; border-radius: 3px; }
-.detail .authors { margin-top: 12px; color: var(--soft); font-size: 0.88rem; }
-.detail .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 16px; font-size: 0.9rem; }
+.detail .authors { margin-top: 12px; color: var(--soft); font-size: 0.96rem; }
+.detail .meta { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 16px; font-size: 0.96rem; }
 
-.roster h3 { margin: 16px 0 6px; font-size: 0.82rem; font-weight: 400; color: var(--soft); }
+.roster h3 { margin: 16px 0 6px; font-size: 0.88rem; font-weight: 400; color: var(--soft); }
 .roster .group:first-child h3 { margin-top: 0; }
 .roster .group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 14px; }
 .roster h3 { grid-column: 1 / -1; }
 .advising { white-space: nowrap; font-weight: 400; color: var(--soft); }
-.roster a { display: flex; align-items: center; gap: 10px; padding-block: 4px; text-decoration: none; font-size: 0.92rem; line-height: 1.25; }
-.roster img, .roster .blank { flex: none; width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: var(--tile); }
+.roster a { display: flex; align-items: center; gap: 10px; padding-block: 4px; text-decoration: none; font-size: 1rem; line-height: 1.25; }
+.roster img, .roster .initials { flex: none; width: 40px; height: 40px; border-radius: 8px; object-fit: cover; background: var(--tile); }
+.initials { display: grid; place-items: center; color: var(--accent-ink); font-weight: 500; }
 .roster a { border-radius: 8px; margin-inline: -6px; padding-inline: 6px; transition: background-color 0.2s, opacity 0.25s; }
 .roster a:hover { background: var(--accent-tint); }
 .roster .person.on { color: var(--accent-ink); background: var(--accent-tint); }
@@ -180,17 +181,17 @@ html { scroll-behavior: smooth; }
 .thumb img { width: 100%; height: 100%; object-fit: contain; }
 .thumb.empty { background: var(--tile); border-color: transparent; }
 .thumb.empty span { color: var(--soft); font-size: 0.95rem; font-weight: 500; text-align: center; padding: 0 12px; }
-.pubs h3 { font-size: 1rem; line-height: 1.4; }
-.pubs .authors { margin-top: 4px; color: var(--soft); font-size: 0.92rem; }
-.pubs .meta { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 6px; color: var(--soft); font-size: 0.88rem; }
+.pubs h3 { font-size: 1.0625rem; line-height: 1.4; }
+.pubs .authors { margin-top: 4px; color: var(--soft); font-size: 1rem; }
+.pubs .meta { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 6px; color: var(--soft); font-size: 0.96rem; }
 
 .members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 56px; max-width: 980px; }
 .members li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 20px; scroll-margin-top: 24px; }
-.members .blank { display: block; width: 84px; height: 84px; border-radius: 8px; background: var(--tile); }
-.members .role { margin-top: 2px; color: var(--ink); font-size: 0.9rem; }
-.members img { width: 84px; height: 84px; border-radius: 8px; object-fit: cover; background: var(--tile); }
-.members h3 { font-size: 1rem; }
-.members p { margin-top: 3px; color: var(--soft); font-size: 0.92rem; }
+.members .initials { font-size: 1.65rem; }
+.members .role { margin-top: 2px; color: var(--ink); }
+.members img, .members .initials { width: 84px; height: 84px; border-radius: 8px; object-fit: cover; background: var(--tile); }
+.members h3 { font-size: 1.0625rem; }
+.members p { margin-top: 3px; color: var(--soft); font-size: 1rem; }
 .members ul { margin-top: 8px; font-size: 0.9rem; }
 .members ul li { display: block; }
 .members ul li + li { margin-top: 3px; }
@@ -207,13 +208,14 @@ html { scroll-behavior: smooth; }
   .wrap { padding-inline: 18px; }
   .research .col-head, .tabs { gap: 12px; }
   .home { grid-template-columns: minmax(0, 1fr); padding-top: 16px; }
-  .roster .group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .members { grid-template-columns: minmax(0, 1fr); }
   .papers .row { grid-template-columns: minmax(0, 1fr); }
+  .papers .venue { white-space: normal; }
   .pubs li { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .thumb { max-width: 420px; }
 }
 @media (max-width: 370px) {
+  .roster .group { grid-template-columns: minmax(0, 1fr); }
   .top nav ul { column-gap: 16px; }
   .research .col-head { font-size: 0.9rem; }
   .research .col-head, .tabs { gap: 8px; }
@@ -227,7 +229,7 @@ html { scroll-behavior: smooth; }
 .posts h2 a { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; text-decoration: none; }
 .posts h2 a[href^="https://"]::after { content: "↗" / ""; color: var(--accent); font-size: 1.1rem; }
 .post-new { display: inline-block; vertical-align: 0.2em; margin-right: 4px; padding: 4px 8px; border-radius: 5px; background: var(--accent); color: #fff; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.07em; line-height: 1.2; text-transform: uppercase; }
-.posts .meta, .post .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--soft); font-size: 0.9rem; }
+.posts .meta, .post .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 6px; color: var(--soft); font-size: 0.96rem; }
 .posts time { color: var(--accent); }
 .posts p:last-child { margin-top: 8px; color: #4a4f58; max-width: 40em; }
 

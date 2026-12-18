@@ -26,7 +26,7 @@ META = HERE / "papers"
 
 # Lab members: (group, name, role, research interests, homepage, photo). Groups are shown in the
 # order they first appear here. The homepage and People page share the sorted list below.
-# A photo is a file in media/; until it exists the person gets a plain tile.
+# A photo is a file in media/. Until it exists, display the person's initials.
 MEMBERS = [
     ("Faculty", "Aviral Kumar", "Assistant Professor, Computer Science and Machine Learning", "",
      "https://aviralkumar2907.github.io/", "aviral.jpg"),
@@ -51,6 +51,9 @@ MEMBERS = [
     ("Master's and undergraduate students", "Shashwat Chandra", "MS in Machine Learning",
      "Reinforcement learning on open-ended tasks, post-training and interpretability.",
      "https://shashwatchandra.com/", "people/shashwat-chandra.jpg"),
+    ("Master's and undergraduate students", "Naveen Enock", "Undergraduate researcher",
+     "Robot learning for long-horizon tasks.",
+     "https://www.linkedin.com/in/naveen-enock/", "people/naveen-enock.jpg"),
     ("Master's and undergraduate students", "Saksham Singh", "MS in Machine Learning",
      "Autonomous RL in the real world for long-horizon manipulation tasks, and pre-training recipes for generalist robot policies.",
      "https://github.com/saksham002", "people/saksham-singh.jpg"),
@@ -433,11 +436,13 @@ def home_post(entry):
         </li>"""
 
 
-def person_photo(pid, photo=None):
-    found = photo or (MANIFEST["people"].get(pid) or {}).get("file")
+def person_photo(name, photo, size):
+    found = member_photo(photo) or member_photo((MANIFEST["people"].get(slug(name)) or {}).get("file"))
     if found:
-        return f'<img src="media/{found}" alt="" width="40" height="40" loading="lazy">'
-    return '<span class="blank" aria-hidden="true"></span>'
+        return f'<img src="media/{found}" alt="" width="{size}" height="{size}" loading="lazy">'
+    parts = name.split()
+    initials = parts[0][0] + (parts[-1][0] if len(parts) > 1 else "")
+    return f'<span class="initials" aria-hidden="true">{esc(initials.upper())}</span>'
 
 
 def member_name(name):
@@ -466,7 +471,7 @@ def home():
             group = g
         roster.append(
             f'        <a class="person" href="people.html#{slug(name)}" data-person="{slug(name)}">'
-            f'{person_photo(slug(name), member_photo(photo))}<span>{member_name(name)}</span></a>')
+            f'{person_photo(name, photo, 40)}<span>{member_name(name)}</span></a>')
     roster.append("        </div>")
 
     body = f"""<main class="wrap home" data-home>
@@ -584,8 +589,7 @@ def people():
         pid = slug(name)
         blocks.append(
             f'    <li id="{pid}">\n'
-            + (f'      <img src="media/{member_photo(photo)}" alt="" width="84" height="84" loading="lazy">\n'
-               if member_photo(photo) else '      <span class="blank" aria-hidden="true"></span>\n') +
+            f'      {person_photo(name, photo, 84)}\n'
             f'      <div>\n'
             f'        <h3><a href="{esc(url)}">{member_name(name)}</a></h3>\n'
             + (f'        <p class="role">{esc(role)}</p>\n' if role else "")
