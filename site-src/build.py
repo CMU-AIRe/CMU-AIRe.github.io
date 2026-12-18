@@ -108,7 +108,7 @@ MEMBER_SPELLINGS = {
     "Matthew Yang": "Matthew Y.R. Yang",
     "Matthew Y. R. Yang": "Matthew Y.R. Yang",
     "Jeffrey Yu": "Jeff Yu",
-    "Jasmine Li": "Jojo Li",
+    "Yizhou Li": "Jojo Li",
     "Oleh Rybkin": "Oleg Rybkin",
 }
 
